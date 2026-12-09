@@ -156,10 +156,10 @@ export function ContactCapture() {
               <form onSubmit={handleSubmit} noValidate className="space-y-4">
                 <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
                   <label>
-                    Bedrijf
+                    Dit veld leeg laten
                     <input
                       tabIndex={-1}
-                      autoComplete="off"
+                      name="extra_opmerking_x9" autoComplete="one-time-code" data-lpignore="true"
                       value={honeypot}
                       onChange={(e) => setHoneypot(e.target.value)}
                     />
