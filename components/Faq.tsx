@@ -1,4 +1,4 @@
-import { region } from '@/data/configurator';
+import { productOrder, products, region } from '@/data/configurator';
 import { siteUrl } from '@/lib/site';
 import { ChevronDown } from 'lucide-react';
 
@@ -64,14 +64,61 @@ export function Faq() {
           </h2>
         </div>
 
+        {/* Vanaf-prijzen als echte HTML-tabel (tabel-snippets in Google/AI-antwoorden) */}
+        <div className="mx-auto mb-8 max-w-3xl overflow-hidden rounded-2xl border border-line bg-surface md:mb-10">
+          <table className="w-full text-left text-[14px] md:text-[15px]">
+            <caption className="sr-only">Vanaf-prijzen per product, inclusief btw</caption>
+            <thead>
+              <tr className="border-b border-line text-[12px] uppercase tracking-[0.1em] text-ink-muted">
+                <th scope="col" className="px-5 py-3 font-medium">
+                  Product
+                </th>
+                <th scope="col" className="px-5 py-3 font-medium">
+                  Vanaf-prijs
+                </th>
+                <th scope="col" className="hidden px-5 py-3 font-medium sm:table-cell">
+                  Inclusief
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {productOrder.map((id) => {
+                const p = products[id];
+                return (
+                  <tr key={id} className="border-b border-line last:border-b-0">
+                    <th scope="row" className="px-5 py-3 font-semibold text-ink">
+                      <a href="/#configureer" className="hover:text-accent">
+                        {p.name}
+                      </a>
+                    </th>
+                    <td className="px-5 py-3 text-ink">
+                      &euro;&nbsp;{p.basePrice.toLocaleString('nl-NL')}
+                    </td>
+                    <td className="hidden px-5 py-3 text-ink-muted sm:table-cell">
+                      btw &middot; gratis inmeting
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+          <p className="border-t border-line px-5 py-3 text-[12px] text-ink-muted">
+            Indicatieve vanaf-prijzen per stuk; de definitieve prijs volgt na een{' '}
+            <a href="/#configureer" className="underline decoration-accent underline-offset-2">
+              gratis inmeting aan huis
+            </a>
+            .
+          </p>
+        </div>
+
         <div className="mx-auto grid max-w-3xl gap-3">
           {faqItems.map(({ q, a }) => (
             <details
               key={q}
               className="group rounded-2xl border border-line bg-surface px-5 py-4 open:shadow-sm"
             >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-semibold tracking-tight text-ink [&::-webkit-details-marker]:hidden">
-                {q}
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+                <h3 className="text-[16px] font-semibold tracking-tight text-ink">{q}</h3>
                 <ChevronDown
                   className="h-4 w-4 flex-none text-ink-muted transition-transform group-open:rotate-180"
                   strokeWidth={2}

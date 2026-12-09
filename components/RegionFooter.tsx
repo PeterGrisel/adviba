@@ -9,11 +9,11 @@ import { useBrandTheme } from './BrandTheme';
 import type { ProductId } from '@/lib/types';
 
 const serviceLinks: { label: string; href: string; product?: ProductId }[] = [
-  { label: 'Zonwering & screens', href: '#configureer', product: 'screens' },
-  { label: 'Rolluiken', href: '#configureer', product: 'rolluiken' },
-  { label: 'Horren', href: '#configureer', product: 'horren' },
-  { label: 'Terrasoverkappingen', href: '#configureer', product: 'terrasoverkapping' },
-  { label: 'Werkgebied', href: '#werkgebied' },
+  { label: 'Zonwering & screens', href: '/#configureer', product: 'screens' },
+  { label: 'Rolluiken', href: '/#configureer', product: 'rolluiken' },
+  { label: 'Horren', href: '/#configureer', product: 'horren' },
+  { label: 'Terrasoverkappingen', href: '/#configureer', product: 'terrasoverkapping' },
+  { label: 'Werkgebied', href: '/#werkgebied' },
 ];
 
 export function RegionFooter({ children }: { children?: React.ReactNode }) {

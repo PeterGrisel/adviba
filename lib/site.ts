@@ -10,7 +10,7 @@ export const siteUrl = (
     : 'http://localhost:3000')
 ).replace(/\/$/, '');
 
-export const siteName = 'Maas en Waal Zonwering · Rolluiken · Horren';
+export const siteName = 'Maas en Waal Zonwering';
 export const siteTitle = 'Zonwering, rolluiken & horren in Maas en Waal | adviba';
 export const siteDescription =
   'Screens, rolluiken en horren op maat in Maas en Waal, van Dreumel tot Ewijk. Bereken je prijs in 2 minuten; inmeting en montage door adviba.';

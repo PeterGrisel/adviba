@@ -1,5 +1,6 @@
 import { Header } from '@/components/Header';
 import { Hero } from '@/components/Hero';
+import { IntroClaim } from '@/components/IntroClaim';
 import { Configurator } from '@/components/Configurator';
 import { RegionShowcase } from '@/components/RegionShowcase';
 import { ProjectGallery } from '@/components/ProjectGallery';
@@ -16,6 +17,7 @@ export default function Page() {
       <StructuredData />
       <Header />
       <Hero />
+      <IntroClaim />
       <Configurator />
       <ProjectGallery />
       <ReviewsBand />

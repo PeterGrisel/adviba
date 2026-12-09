@@ -13,7 +13,7 @@ export function Header() {
     <header className="sticky top-0 z-30 border-b border-dark-line bg-dark text-dark-fg">
       <div className="mx-auto flex h-[76px] max-w-6xl items-center justify-between gap-3 px-4 sm:gap-4 sm:px-5 md:px-8">
         <a
-          href="#"
+          href="/"
           className="flex min-w-0 items-center gap-2.5 sm:gap-3"
           aria-label={`${brand.name} ${brand.suffix}, naar de homepage`}
         >
