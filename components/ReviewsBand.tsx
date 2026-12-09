@@ -11,6 +11,8 @@ const rating = 4.3;
 const reviewCount = 24;
 const mapsUrl =
   'https://www.google.com/maps/search/?api=1&query=Adviba%20Daglichtoplossingen%20Expeditieweg%20Boven-Leeuwen';
+/** Deelbare reviewlink; /review op dit domein stuurt hiernaar door. */
+const reviewUrl = 'https://g.page/r/CWfsdA33NR1BEBM/review';
 /** Vul met letterlijke citaten uit Google-reviews: { text, author }. */
 const quotes: { text: string; author: string }[] = [];
 
@@ -38,14 +40,53 @@ export function ReviewsBand() {
               <span className="text-ink-muted">· {reviewCount} reviews voor adviba</span>
             </p>
           </div>
-          <a
-            href={mapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-10 items-center rounded-full border border-line bg-canvas px-5 text-[14px] font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
-          >
-            Bekijk alle reviews
-          </a>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href={reviewUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-10 items-center gap-2 rounded-full bg-accent px-5 text-[14px] font-semibold text-on-accent transition-colors hover:bg-accent-bright"
+            >
+              <Star className="h-4 w-4 fill-on-accent text-on-accent" strokeWidth={1.5} aria-hidden />
+              Review achterlaten
+            </a>
+            <a
+              href={mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-10 items-center rounded-full border border-line bg-canvas px-5 text-[14px] font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+            >
+              Bekijk alle reviews
+            </a>
+          </div>
+        </div>
+
+        {/* Scan & review: QR voor in de showroom of bij de klant aan tafel */}
+        <div className="mt-8 flex flex-col items-start gap-5 rounded-2xl border border-line bg-canvas p-5 sm:flex-row sm:items-center">
+          <img
+            src="/img/qr-review.png"
+            alt="QR-code naar het Google-reviewformulier van adviba"
+            width={112}
+            height={112}
+            loading="lazy"
+            className="h-28 w-28 rounded-xl border border-line bg-white p-2"
+          />
+          <div>
+            <h3 className="font-display text-[17px] font-semibold text-ink">
+              Net iets laten plaatsen? Scan &amp; review
+            </h3>
+            <p className="mt-1 max-w-xl text-[14px] leading-relaxed text-ink-muted">
+              Scan de code met je telefoon of ga naar{' '}
+              <a
+                href="/review"
+                className="font-medium text-accent underline decoration-accent/40 underline-offset-2"
+              >
+                maasenwaalzonwering.nl/review
+              </a>{' '}
+              en laat in 1 minuut een Google-review achter. Daar help je ons en je buren in Maas en
+              Waal enorm mee.
+            </p>
+          </div>
         </div>
 
         {quotes.length > 0 && (
