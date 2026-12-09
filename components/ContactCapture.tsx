@@ -15,6 +15,7 @@ interface FormState {
   email: string;
   phone: string;
   postcode: string;
+  subject: 'vraag' | 'showroom' | 'inmeting';
   message: string;
   consent: boolean;
 }
@@ -25,9 +26,28 @@ const empty: FormState = {
   email: '',
   phone: '',
   postcode: '',
+  subject: 'vraag',
   message: '',
   consent: false,
 };
+
+const subjects: { id: FormState['subject']; label: string; placeholder: string }[] = [
+  {
+    id: 'vraag',
+    label: 'Vraag of offerte',
+    placeholder: 'Bijv. rolluiken voor 3 ramen aan de achterzijde',
+  },
+  {
+    id: 'showroom',
+    label: 'Showroombezoek plannen',
+    placeholder: 'Welke dag(deel) komt je uit? De showroom is elke donderdag op afspraak open.',
+  },
+  {
+    id: 'inmeting',
+    label: 'Gratis inmeting aan huis',
+    placeholder: 'Om welke producten en hoeveel ramen/deuren gaat het ongeveer?',
+  },
+];
 
 export function ContactCapture() {
   const [data, setData] = useState<FormState>(empty);
@@ -73,7 +93,7 @@ export function ContactCapture() {
             postcode: data.postcode,
             consent: data.consent,
           },
-          message: data.message,
+          message: `[${subjects.find((s) => s.id === data.subject)?.label}] ${data.message}`,
           company: honeypot,
           source: {
             page: window.location.href,
@@ -185,6 +205,30 @@ export function ContactCapture() {
                   />
                 </div>
                 <div>
+                  <span className="text-[12px] font-medium uppercase tracking-[0.14em] text-ink-muted">
+                    Waarvoor neem je contact op?
+                  </span>
+                  <div className="mt-1.5 flex flex-wrap gap-2" role="radiogroup" aria-label="Onderwerp">
+                    {subjects.map((s) => (
+                      <button
+                        key={s.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={data.subject === s.id}
+                        onClick={() => update('subject', s.id)}
+                        className={[
+                          'h-9 rounded-full border px-4 text-[13px] font-medium transition-colors',
+                          data.subject === s.id
+                            ? 'border-accent bg-accent text-on-accent'
+                            : 'border-line bg-surface text-ink hover:border-accent hover:text-accent',
+                        ].join(' ')}
+                      >
+                        {s.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div>
                   <label
                     htmlFor="contact-message"
                     className="text-[12px] font-medium uppercase tracking-[0.14em] text-ink-muted"
@@ -196,7 +240,7 @@ export function ContactCapture() {
                     rows={3}
                     value={data.message}
                     onChange={(e) => update('message', e.target.value)}
-                    placeholder="Bijv. rolluiken voor 3 ramen aan de achterzijde"
+                    placeholder={subjects.find((s) => s.id === data.subject)?.placeholder}
                     className={[
                       'mt-1.5 w-full rounded-lg border bg-surface px-3.5 py-2.5 text-[15px] text-ink outline-none transition-colors',
                       errors.message

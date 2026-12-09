@@ -150,9 +150,7 @@ export function RegionFooter({ children }: { children?: React.ReactNode }) {
               </ul>
 
               <a
-                href={brand.appointmentUrl}
-                target="_blank"
-                rel="noopener"
+                href="/#contact"
                 className="mt-6 inline-flex h-11 items-center gap-2 rounded-full border border-accent-bright/60 px-5 text-[14px] font-medium text-dark-fg transition-colors hover:border-accent-bright hover:bg-accent-bright hover:text-dark"
               >
                 <CalendarDays className="h-4 w-4" strokeWidth={1.75} />
