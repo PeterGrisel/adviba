@@ -29,6 +29,9 @@ export function StructuredData() {
         addressLocality: brand.postalCity.slice(8),
         addressCountry: 'NL',
       },
+      geo: { '@type': 'GeoCoordinates', latitude: 51.8838, longitude: 5.5519 },
+      priceRange: '€€',
+      image: `${siteUrl}/opengraph-image`,
       openingHoursSpecification: {
         '@type': 'OpeningHoursSpecification',
         dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
