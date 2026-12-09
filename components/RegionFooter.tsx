@@ -170,7 +170,7 @@ export function RegionFooter({ children }: { children?: React.ReactNode }) {
             </div>
 
             {/* Kolom 2 — service & producten */}
-            <div id="contact">
+            <div>
               <h3 className="font-display text-[18px] font-semibold text-accent-bright">
                 Onze service en producten
               </h3>

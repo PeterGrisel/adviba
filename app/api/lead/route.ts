@@ -17,6 +17,7 @@ export async function POST(req: Request) {
   let body: {
     lead?: Partial<LeadFormData>;
     config?: Configuration;
+    message?: string; // contactformulier zonder configuratie
     company?: string; // honeypot
     source?: { page?: string; referrer?: string; query?: string };
   };
@@ -40,6 +41,8 @@ export async function POST(req: Request) {
     postcode: str(lead.postcode, 10).toUpperCase(),
     consent: lead.consent === true,
   };
+  const hasConfig = Boolean(config?.productId && config.productId in products);
+  const message = str(body.message, 2000);
   const invalid =
     !clean.firstName ||
     !clean.lastName ||
@@ -47,19 +50,17 @@ export async function POST(req: Request) {
     !/^[\d+\s()-]{8,}$/.test(clean.phone) ||
     !/^\d{4}\s?[A-Z]{2}$/.test(clean.postcode) ||
     !clean.consent ||
-    !config?.productId ||
-    !(config.productId in products);
+    (!hasConfig && !message);
   if (invalid) return NextResponse.json({ error: 'invalid_lead' }, { status: 422 });
 
-  const product = products[config.productId!];
-  const execution = product.executions.find((e) => e.id === config.executionId);
-  const options = product.options.filter((o) => config.optionIds?.includes(o.id));
-  const price = calculatePrice(config);
-
-  const payload = {
-    receivedAt: new Date().toISOString(),
-    lead: clean,
-    configuration: {
+  let configuration: Record<string, unknown> | null = null;
+  let subjectCore = 'Contactaanvraag';
+  if (hasConfig && config) {
+    const product = products[config.productId!];
+    const execution = product.executions.find((e) => e.id === config.executionId);
+    const options = product.options.filter((o) => config.optionIds?.includes(o.id));
+    const price = calculatePrice(config);
+    configuration = {
       product: product.name,
       productId: product.id,
       execution: execution?.name ?? null,
@@ -68,7 +69,15 @@ export async function POST(req: Request) {
       quantity: config.quantity,
       options: options.map((o) => o.name),
       indicativeTotalEur: Math.round(price.total),
-    },
+    };
+    subjectCore = `Nieuwe aanvraag: ${product.name}`;
+  }
+
+  const payload = {
+    receivedAt: new Date().toISOString(),
+    lead: clean,
+    configuration,
+    message: message || null,
     source: {
       page: str(body.source?.page, 300),
       referrer: str(body.source?.referrer, 300),
@@ -104,7 +113,7 @@ export async function POST(req: Request) {
             'Maas en Waal configurator <configurator@maasenwaalzonwering.nl>',
           to: (process.env.LEAD_EMAIL_TO ?? brand.email).split(',').map((s) => s.trim()),
           reply_to: clean.email,
-          subject: `Nieuwe aanvraag: ${product.name}, ${clean.firstName} ${clean.lastName} (${clean.postcode})`,
+          subject: `${subjectCore}, ${clean.firstName} ${clean.lastName} (${clean.postcode})`,
           text: emailText(payload),
         }),
       })
@@ -122,7 +131,8 @@ export async function POST(req: Request) {
 
 function emailText(p: {
   lead: Record<string, string | boolean>;
-  configuration: Record<string, unknown>;
+  configuration: Record<string, unknown> | null;
+  message: string | null;
   source: Record<string, string>;
 }) {
   const c = p.configuration;
@@ -132,11 +142,16 @@ function emailText(p: {
     `Telefoon: ${p.lead.phone}`,
     `Postcode: ${p.lead.postcode}`,
     '',
-    `Product: ${c.product}`,
-    `Uitvoering: ${c.execution ?? '—'}`,
-    `Formaat: ${c.widthCm} × ${c.heightCm} cm, ${c.quantity} stuk(s)`,
-    `Opties: ${(c.options as string[]).join(', ') || '—'}`,
-    `Indicatieve prijs: € ${c.indicativeTotalEur} incl. btw`,
+    ...(c
+      ? [
+          `Product: ${c.product}`,
+          `Uitvoering: ${c.execution ?? '—'}`,
+          `Formaat: ${c.widthCm} × ${c.heightCm} cm, ${c.quantity} stuk(s)`,
+          `Opties: ${(c.options as string[]).join(', ') || '—'}`,
+          `Indicatieve prijs: € ${c.indicativeTotalEur} incl. btw`,
+        ]
+      : []),
+    ...(p.message ? ['Bericht:', p.message] : []),
     '',
     `Pagina: ${p.source.page}`,
     `Via: ${p.source.referrer || 'direct'} ${p.source.query}`,
