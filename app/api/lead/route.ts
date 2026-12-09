@@ -99,7 +99,9 @@ export async function POST(req: Request) {
         method: 'POST',
         headers: { Authorization: `Bearer ${resendKey}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          from: process.env.LEAD_EMAIL_FROM ?? 'Maas en Waal configurator <onboarding@resend.dev>',
+          from:
+            process.env.LEAD_EMAIL_FROM ??
+            'Maas en Waal configurator <configurator@maasenwaalzonwering.nl>',
           to: (process.env.LEAD_EMAIL_TO ?? brand.email).split(',').map((s) => s.trim()),
           reply_to: clean.email,
           subject: `Nieuwe aanvraag: ${product.name}, ${clean.firstName} ${clean.lastName} (${clean.postcode})`,
