@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Analytics } from '@vercel/analytics/next';
 import './globals.css';
 import { SmoothScroll } from '@/components/SmoothScroll';
 import { siteDescription, siteName, siteTitle, siteUrl } from '@/lib/site';
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen bg-canvas antialiased">
         <SmoothScroll />
         {children}
+        <Analytics />
       </body>
     </html>
   );

@@ -245,7 +245,15 @@ export function RegionFooter({ children }: { children?: React.ReactNode }) {
               </a>
               .
             </div>
-            <div>Demo prijsconfigurator. Alle bedragen zijn indicatief.</div>
+            <div className="flex items-center gap-3">
+              <span>Alle bedragen zijn indicatief.</span>
+              <a
+                href="/privacy"
+                className="text-dark-fg underline decoration-dark-fg/30 underline-offset-2 hover:text-accent-bright"
+              >
+                Privacyverklaring
+              </a>
+            </div>
           </div>
         </div>
       </div>

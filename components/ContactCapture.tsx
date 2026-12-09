@@ -261,7 +261,17 @@ export function ContactCapture() {
                     className="mt-0.5 h-4 w-4 accent-[rgb(var(--color-accent))]"
                   />
                   <span className="text-[14px] leading-relaxed text-ink">
-                    Ik ga akkoord dat adviba contact met mij opneemt over mijn vraag.
+                    Ik ga akkoord dat adviba contact met mij opneemt over mijn vraag. Zie de{' '}
+                    <a
+                      href="/privacy"
+                      target="_blank"
+                      rel="noopener"
+                      className="underline underline-offset-2 hover:text-accent"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      privacyverklaring
+                    </a>
+                    .
                     {errors.consent && (
                       <span className="mt-1 block text-[12px] text-[#B4463B]">
                         {errors.consent}
