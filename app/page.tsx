@@ -5,6 +5,7 @@ import { RegionShowcase } from '@/components/RegionShowcase';
 import { ProjectGallery } from '@/components/ProjectGallery';
 import { RegionFooter } from '@/components/RegionFooter';
 import { Faq } from '@/components/Faq';
+import { ReviewsBand } from '@/components/ReviewsBand';
 import { BrandThemeProvider } from '@/components/BrandTheme';
 import { StructuredData } from '@/components/StructuredData';
 import { AdvibaFloater } from '@/components/AdvibaFloater';
@@ -17,6 +18,7 @@ export default function Page() {
       <Hero />
       <Configurator />
       <ProjectGallery />
+      <ReviewsBand />
       <RegionShowcase />
       <Faq />
       <RegionFooter />

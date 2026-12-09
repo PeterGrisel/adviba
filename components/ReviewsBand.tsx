@@ -1,0 +1,68 @@
+import { Star } from 'lucide-react';
+
+/**
+ * Social proof van het Google-bedrijfsprofiel van adviba. Cijfers
+ * handmatig bijwerken als de stand verandert; quotes zijn echte
+ * Google-reviews (letterlijk citeren, niet verzinnen).
+ * Bewust géén aggregateRating-schema: Google negeert/bestraft markup
+ * van reviews die van Google zelf komen.
+ */
+const rating = 4.3;
+const reviewCount = 24;
+const mapsUrl =
+  'https://www.google.com/maps/search/?api=1&query=Adviba%20Daglichtoplossingen%20Expeditieweg%20Boven-Leeuwen';
+/** Vul met letterlijke citaten uit Google-reviews: { text, author }. */
+const quotes: { text: string; author: string }[] = [];
+
+export function ReviewsBand() {
+  return (
+    <section className="border-t border-line bg-surface">
+      <div className="mx-auto max-w-6xl px-5 py-10 md:px-8 md:py-12">
+        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-1" aria-hidden>
+              {[1, 2, 3, 4, 5].map((i) => (
+                <Star
+                  key={i}
+                  className={
+                    i <= Math.round(rating)
+                      ? 'h-5 w-5 fill-accent text-accent'
+                      : 'h-5 w-5 text-line'
+                  }
+                  strokeWidth={1.5}
+                />
+              ))}
+            </div>
+            <p className="text-[15px] text-ink">
+              <span className="font-semibold">{rating.toString().replace('.', ',')}</span> op Google{' '}
+              <span className="text-ink-muted">· {reviewCount} reviews voor adviba</span>
+            </p>
+          </div>
+          <a
+            href={mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-10 items-center rounded-full border border-line bg-canvas px-5 text-[14px] font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+          >
+            Bekijk alle reviews
+          </a>
+        </div>
+
+        {quotes.length > 0 && (
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            {quotes.map(({ text, author }) => (
+              <figure key={author} className="rounded-2xl border border-line bg-canvas p-5">
+                <blockquote className="text-[14px] leading-relaxed text-ink">
+                  &ldquo;{text}&rdquo;
+                </blockquote>
+                <figcaption className="mt-3 text-[13px] font-medium text-ink-muted">
+                  {author} · Google-review
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
